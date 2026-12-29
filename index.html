@@ -1,0 +1,1907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stay, Shift, or Quit? — Workplace Burnout & Boundaries Audit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* ============================================================
+       THEME A — NEO-BRUTALIST EDITORIAL / PLAYFUL CRISP
+       ============================================================ */
+    :root {
+      --bg-cream: #F3EFE6;
+      --card-bg: #FAF8F3;
+      --surface-white: #FFFFFF;
+      --ink: #1E1E1E;
+      --ink-muted: #525252;
+      --ink-soft: #737373;
+      --yellow: #F4C430;
+      --yellow-soft: #FDF3CE;
+      --coral: #E85D3F;
+      --coral-hover: #D64B2D;
+      --emerald: #1D8A56;
+      --emerald-soft: #E5F5EC;
+      --red-soft: #FDECE8;
+      --border-w: 2px;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-hard: 5px 5px 0px #1E1E1E;
+      --shadow-sm: 3px 3px 0px #1E1E1E;
+      --font-serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 20px 14px 48px;
+      background-color: var(--bg-cream);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-shell {
+      max-width: 840px;
+      margin: 0 auto;
+    }
+
+    /* Top Brand Bar */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .monogram {
+      width: 42px;
+      height: 42px;
+      background-color: var(--coral);
+      color: #FFFFFF;
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      box-shadow: 2px 2px 0px var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+      letter-spacing: 0.03em;
+      flex-shrink: 0;
+    }
+
+    .brand-text-title {
+      font-weight: 800;
+      font-size: 1rem;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+
+    .brand-text-sub {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    .top-badges {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border: 1.5px solid var(--ink);
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      line-height: 1.1;
+    }
+
+    .pill-yellow {
+      background-color: var(--yellow);
+      color: var(--ink);
+    }
+
+    .pill-emerald {
+      background-color: var(--emerald);
+      color: #FFFFFF;
+    }
+
+    .pill-coral {
+      background-color: var(--coral);
+      color: #FFFFFF;
+    }
+
+    .pill-outline {
+      background-color: var(--surface-white);
+      color: var(--ink);
+    }
+
+    /* Main Container Card */
+    .main-card {
+      background-color: var(--card-bg);
+      border: var(--border-w) solid var(--ink);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-hard);
+      padding: 36px 32px;
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 14px 10px 40px;
+      }
+      .main-card {
+        padding: 24px 18px;
+        border-radius: 16px;
+        box-shadow: 4px 4px 0px var(--ink);
+      }
+    }
+
+    /* Views */
+    .view {
+      display: none;
+    }
+    .view.active {
+      display: block;
+      animation: fadeIn 0.25s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Typography */
+    h1, h2, h3 {
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2.1rem, 5vw, 3.1rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin: 14px 0 14px;
+    }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      color: var(--ink-muted);
+      max-width: 620px;
+      margin: 0 auto 28px;
+    }
+
+    .section-serif {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 3.5vw, 2rem);
+      font-weight: 800;
+      line-height: 1.18;
+    }
+
+    /* Landing Center */
+    .landing-hero {
+      text-align: center;
+    }
+
+    .preview-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin: 26px 0 30px;
+      text-align: left;
+    }
+
+    @media (max-width: 700px) {
+      .preview-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .preview-card {
+      background-color: var(--surface-white);
+      border: 1.5px solid var(--ink);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      box-shadow: 2px 2px 0px var(--ink);
+    }
+
+    .preview-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1.5px solid var(--ink);
+      background-color: var(--yellow-soft);
+      margin-bottom: 10px;
+    }
+
+    .preview-card h3 {
+      font-size: 0.98rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .preview-card p {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--font-sans);
+      font-weight: 800;
+      font-size: 1rem;
+      padding: 14px 26px;
+      border-radius: var(--radius-md);
+      border: 2px solid var(--ink);
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
+      line-height: 1.2;
+    }
+
+    .btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px var(--ink) !important;
+    }
+
+    .btn-primary {
+      background-color: var(--coral);
+      color: #FFFFFF;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--coral-hover);
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0px var(--ink);
+    }
+
+    .btn-secondary {
+      background-color: var(--surface-white);
+      color: var(--ink);
+      box-shadow: 2px 2px 0px var(--ink);
+      padding: 11px 18px;
+      font-size: 0.9rem;
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--yellow-soft);
+    }
+
+    .btn-emerald {
+      background-color: var(--emerald);
+      color: #FFFFFF;
+      box-shadow: 2px 2px 0px var(--ink);
+      padding: 11px 18px;
+      font-size: 0.9rem;
+    }
+
+    .btn-emerald:hover {
+      filter: brightness(0.95);
+    }
+
+    .btn-sm {
+      padding: 7px 13px;
+      font-size: 0.8rem;
+      border-radius: var(--radius-sm);
+      border-width: 1.5px;
+      box-shadow: 2px 2px 0px var(--ink);
+    }
+
+    .cta-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .muted-note {
+      font-size: 0.82rem;
+      color: var(--ink-soft);
+      margin-top: 6px;
+    }
+
+    /* Quiz View */
+    .quiz-header {
+      margin-bottom: 24px;
+    }
+
+    .quiz-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .quiz-counter {
+      font-weight: 800;
+      font-size: 0.88rem;
+      color: var(--ink);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 14px;
+      background-color: var(--surface-white);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 5%;
+      background-color: var(--yellow);
+      border-right: 2px solid var(--ink);
+      transition: width 0.25s ease;
+    }
+
+    .question-box {
+      background-color: var(--surface-white);
+      border: 2px solid var(--ink);
+      border-radius: var(--radius-md);
+      padding: 26px 24px;
+      margin-bottom: 20px;
+      box-shadow: 3px 3px 0px var(--ink);
+    }
+
+    .question-text {
+      font-family: var(--font-serif);
+      font-size: clamp(1.22rem, 2.8vw, 1.55rem);
+      font-weight: 700;
+      line-height: 1.35;
+      margin: 0;
+    }
+
+    .options-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .option-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      text-align: left;
+      background-color: var(--surface-white);
+      border: 2px solid var(--ink);
+      border-radius: var(--radius-md);
+      padding: 15px 18px;
+      font-family: var(--font-sans);
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+      box-shadow: 2px 2px 0px var(--ink);
+      transition: all 0.12s ease;
+    }
+
+    .option-btn:hover {
+      background-color: var(--yellow-soft);
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0px var(--ink);
+    }
+
+    .option-btn.selected {
+      background-color: var(--coral);
+      color: #FFFFFF;
+      transform: translate(1px, 1px);
+      box-shadow: 1px 1px 0px var(--ink);
+    }
+
+    .option-score-dot {
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1.5px solid var(--ink);
+      background-color: var(--card-bg);
+      color: var(--ink);
+    }
+
+    .option-btn.selected .option-score-dot {
+      background-color: #FFFFFF;
+      color: var(--coral);
+      border-color: var(--ink);
+    }
+
+    .quiz-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* Results View */
+    .verdict-banner {
+      background-color: var(--surface-white);
+      border: 2px solid var(--ink);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      box-shadow: 4px 4px 0px var(--ink);
+      margin-bottom: 24px;
+    }
+
+    .verdict-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .score-chip {
+      font-weight: 800;
+      font-size: 0.88rem;
+      padding: 6px 12px;
+      background-color: var(--bg-cream);
+      border: 1.5px solid var(--ink);
+      border-radius: 8px;
+    }
+
+    .archetype-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.6rem, 4vw, 2.25rem);
+      font-weight: 800;
+      margin-bottom: 12px;
+      line-height: 1.15;
+    }
+
+    .diagnosis-p {
+      margin: 0 0 12px;
+      font-size: 0.96rem;
+      color: var(--ink-muted);
+    }
+
+    .diagnosis-p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Dimension Bars */
+    .dims-card {
+      background-color: var(--surface-white);
+      border: 2px solid var(--ink);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      margin-bottom: 24px;
+    }
+
+    .dims-title {
+      font-size: 1rem;
+      font-weight: 800;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .dim-row {
+      margin-bottom: 16px;
+    }
+    .dim-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .dim-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      flex-wrap: wrap;
+    }
+
+    .dim-level {
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1.5px solid var(--ink);
+      text-transform: uppercase;
+    }
+    .lvl-high { background-color: var(--red-soft); color: #B91C1C; }
+    .lvl-mod { background-color: var(--yellow-soft); color: #92400E; }
+    .lvl-low { background-color: var(--emerald-soft); color: var(--emerald); }
+
+    .dim-track {
+      width: 100%;
+      height: 12px;
+      background-color: var(--bg-cream);
+      border: 1.5px solid var(--ink);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .dim-fill {
+      height: 100%;
+      border-right: 1.5px solid var(--ink);
+      transition: width 0.5s ease;
+    }
+
+    /* Free Script Card */
+    .script-card {
+      background-color: var(--surface-white);
+      border: 2px solid var(--ink);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin-bottom: 24px;
+      box-shadow: 3px 3px 0px var(--ink);
+    }
+
+    .script-card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .script-quote {
+      background-color: var(--bg-cream);
+      border-left: 4px solid var(--coral);
+      border-radius: 6px;
+      padding: 14px 16px;
+      font-size: 0.94rem;
+      color: var(--ink);
+      white-space: pre-line;
+      margin: 0;
+    }
+
+    /* Paywall Box */
+    .paywall-box {
+      background-color: var(--yellow-soft);
+      border: 2px solid var(--ink);
+      border-radius: var(--radius-lg);
+      padding: 28px 24px;
+      box-shadow: 4px 4px 0px var(--ink);
+      margin-top: 28px;
+    }
+
+    .paywall-list {
+      list-style: none;
+      padding: 0;
+      margin: 16px 0 22px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 640px) {
+      .paywall-list {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .paywall-list li {
+      background-color: var(--surface-white);
+      border: 1.5px solid var(--ink);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .paywall-list li strong {
+      display: block;
+      font-size: 0.92rem;
+      margin-bottom: 2px;
+    }
+
+    .unlock-divider {
+      border: none;
+      border-top: 1.5px dashed var(--ink);
+      margin: 22px 0 18px;
+    }
+
+    .unlock-form {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .unlock-input {
+      flex: 1 1 220px;
+      padding: 12px 14px;
+      border: 2px solid var(--ink);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      font-weight: 700;
+      background-color: var(--surface-white);
+      color: var(--ink);
+    }
+
+    .unlock-input:focus {
+      outline: 3px solid var(--yellow);
+    }
+
+    .unlock-feedback {
+      margin-top: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      min-height: 20px;
+    }
+
+    .feedback-error { color: #B91C1C; }
+    .feedback-success { color: var(--emerald); }
+
+    /* Unlocked Paid Toolkit */
+    .toolkit-section {
+      margin-top: 30px;
+      padding-top: 26px;
+      border-top: 2px dashed var(--ink);
+    }
+
+    .toolkit-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
+    .module-block {
+      background-color: var(--surface-white);
+      border: 2px solid var(--ink);
+      border-radius: var(--radius-md);
+      padding: 24px 22px;
+      margin-bottom: 22px;
+      box-shadow: 3px 3px 0px var(--ink);
+    }
+
+    .module-kicker {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--coral);
+      margin-bottom: 4px;
+    }
+
+    .module-title {
+      font-family: var(--font-serif);
+      font-size: 1.38rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .module-desc {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      margin: 0 0 18px;
+    }
+
+    /* Tone Switcher */
+    .tone-switcher {
+      display: inline-flex;
+      background-color: var(--bg-cream);
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      padding: 4px;
+      gap: 4px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .tone-btn {
+      padding: 8px 16px;
+      border: 1.5px solid transparent;
+      border-radius: 7px;
+      background: transparent;
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+
+    .tone-btn.active {
+      background-color: var(--yellow);
+      border-color: var(--ink);
+      box-shadow: 1.5px 1.5px 0px var(--ink);
+    }
+
+    .paid-script-item {
+      border: 1.5px solid var(--ink);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 14px;
+      background-color: var(--card-bg);
+    }
+    .paid-script-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .paid-script-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .paid-script-title {
+      font-weight: 800;
+      font-size: 0.94rem;
+    }
+
+    /* Module 2: Experiments */
+    .exp-card {
+      border: 1.5px solid var(--ink);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 14px;
+      background-color: var(--card-bg);
+    }
+
+    .exp-flags {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    @media (max-width: 600px) {
+      .exp-flags {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .flag-box {
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1.5px solid var(--ink);
+      font-size: 0.84rem;
+    }
+    .flag-green { background-color: var(--emerald-soft); }
+    .flag-red { background-color: var(--red-soft); }
+
+    .exp-status-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .status-chip {
+      padding: 6px 12px;
+      border: 1.5px solid var(--ink);
+      border-radius: 8px;
+      background-color: var(--surface-white);
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .status-chip.active-none { background-color: var(--yellow-soft); }
+    .status-chip.active-green { background-color: var(--emerald); color: #FFFFFF; }
+    .status-chip.active-red { background-color: var(--coral); color: #FFFFFF; }
+
+    .mini-verdict-bar {
+      background-color: var(--yellow-soft);
+      border: 1.5px solid var(--ink);
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-top: 14px;
+    }
+
+    /* Module 3 & 4: Rules & Checklists */
+    .rules-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    @media (max-width: 640px) {
+      .rules-grid { grid-template-columns: 1fr; }
+    }
+
+    .rule-item {
+      background-color: var(--card-bg);
+      border: 1.5px solid var(--ink);
+      border-radius: 10px;
+      padding: 14px;
+      font-size: 0.87rem;
+    }
+    .rule-item strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 0.92rem;
+    }
+
+    .checklist-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 14px;
+      background-color: var(--card-bg);
+      border: 1.5px solid var(--ink);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background-color 0.12s ease;
+    }
+
+    .check-row.checked {
+      background-color: var(--emerald-soft);
+    }
+
+    .check-row input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--emerald);
+      margin-top: 2px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .check-text {
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .check-row.checked .check-text {
+      text-decoration: line-through;
+      color: var(--ink-muted);
+    }
+
+    .shutdown-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    /* Footer Disclaimer */
+    .footer-disclaimer {
+      max-width: 780px;
+      margin: 22px auto 0;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--ink-soft);
+      line-height: 1.5;
+      padding: 0 10px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- TOP BRAND HEADER -->
+    <header class="top-bar">
+      <div class="brand-group">
+        <div class="monogram">SSQ</div>
+        <div>
+          <div class="brand-text-title">Stay, Shift, or Quit Audit</div>
+          <div class="brand-text-sub">Workplace Burnout &amp; Boundaries Kit</div>
+        </div>
+      </div>
+      <div class="top-badges">
+        <span id="headerUnlockedBadge" class="pill pill-emerald hidden">Toolkit Unlocked ✓</span>
+        <span class="pill pill-yellow">20 QS · 4 MIN</span>
+      </div>
+    </header>
+
+    <!-- MAIN CONTAINER CARD -->
+    <main class="main-card">
+      <!-- ==================== VIEW 1: LANDING ==================== -->
+      <section id="viewLanding" class="view active">
+        <div class="landing-hero">
+          <span class="pill pill-yellow">WORKPLACE BOUNDARY AUDIT</span>
+          <h1 class="hero-title">Stay, Shift, or Quit?</h1>
+          <p class="hero-sub">
+            Separate fixable boundary burnout from a broken system—so you know whether to reset your rules, shift roles, or plan a clean exit.
+          </p>
+
+          <div class="preview-grid">
+            <div class="preview-card">
+              <span class="preview-tag">01. VERDICT</span>
+              <h3>Clear Decision</h3>
+              <p>Measure 4 burnout dimensions to see if you should Stay, Shift, or Quit.</p>
+            </div>
+            <div class="preview-card">
+              <span class="preview-tag">02. SCRIPTS</span>
+              <h3>Calm Pushback</h3>
+              <p>Word-for-word Slack &amp; email templates for scope creep and after-hours boundaries.</p>
+            </div>
+            <div class="preview-card">
+              <span class="preview-tag">03. RESET</span>
+              <h3>30-Day Test</h3>
+              <p>Low-risk experiments and an energy-protection plan before making any big move.</p>
+            </div>
+          </div>
+
+          <div class="cta-stack">
+            <button id="btnStartAudit" class="btn btn-primary" type="button">
+              Start 20-Question Audit →
+            </button>
+
+            <div class="cta-row">
+              <button id="btnViewSaved" class="btn btn-secondary hidden" type="button">
+                View My Saved Results
+              </button>
+              <button id="btnJumpToolkit" class="btn btn-emerald hidden" type="button">
+                Jump to Unlocked Toolkit ↓
+              </button>
+            </div>
+
+            <div class="muted-note">
+              Auto-advances on click · 100% private, saved locally in your browser.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 2: QUIZ ==================== -->
+      <section id="viewQuiz" class="view">
+        <div class="quiz-header">
+          <div class="quiz-meta">
+            <span id="quizCounter" class="quiz-counter">Question 1 of 20</span>
+            <span id="quizDimBadge" class="pill pill-yellow">Workload &amp; Recovery Debt</span>
+          </div>
+          <div class="progress-track">
+            <div id="quizProgressFill" class="progress-fill"></div>
+          </div>
+        </div>
+
+        <div class="question-box">
+          <p id="questionText" class="question-text"></p>
+        </div>
+
+        <div id="optionsList" class="options-list"></div>
+
+        <div class="quiz-nav">
+          <button id="btnPrevQ" class="btn btn-secondary" type="button">← Previous</button>
+          <button id="btnBackHome" class="btn btn-secondary btn-sm" type="button">Home</button>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 3: RESULTS & TOOLKIT ==================== -->
+      <section id="viewResults" class="view">
+        <!-- Audit Results Summary (Hidden only if user jumped straight to toolkit before taking quiz) -->
+        <div id="auditResultsWrapper">
+          <div class="verdict-banner">
+            <div class="verdict-top">
+              <span id="verdictBadge" class="pill pill-coral">VERDICT: STAY &amp; RESET</span>
+              <span id="totalScoreChip" class="score-chip">Burnout Index: 0 / 60</span>
+            </div>
+            <h2 id="archetypeTitle" class="archetype-title">The Over-Extended Keeper</h2>
+            <p id="diagnosisP1" class="diagnosis-p"></p>
+            <p id="diagnosisP2" class="diagnosis-p"></p>
+          </div>
+
+          <!-- 4 Dimension Bars -->
+          <div class="dims-card">
+            <div class="dims-title">Your 4-Dimension Breakdown</div>
+            <div id="dimensionBarsContainer"></div>
+          </div>
+
+          <!-- Free Tailored Script -->
+          <div class="script-card">
+            <div class="script-card-header">
+              <div>
+                <span class="pill pill-yellow" style="margin-bottom:8px;">FREE TAILORED SCRIPT</span>
+                <h3 id="freeScriptTitle" style="font-size:1.08rem; font-weight:800;"></h3>
+              </div>
+              <button id="btnCopyFreeScript" class="btn btn-secondary btn-sm" type="button">Copy Script</button>
+            </div>
+            <p id="freeScriptBody" class="script-quote"></p>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+            <button id="btnRetake" class="btn btn-secondary btn-sm" type="button">↻ Retake Audit</button>
+            <button id="btnHomeFromRes" class="btn btn-secondary btn-sm" type="button">Back to Start</button>
+          </div>
+        </div>
+
+        <!-- Notice if user jumped to toolkit without taking quiz yet -->
+        <div id="noQuizYetBanner" class="verdict-banner hidden">
+          <div class="verdict-top">
+            <span class="pill pill-emerald">Toolkit Unlocked ✓</span>
+            <button id="btnTakeQuizFromToolkit" class="btn btn-primary btn-sm" type="button">Take the 20-Question Audit →</button>
+          </div>
+          <h2 class="archetype-title" style="font-size:1.5rem;">Your Full Toolkit Is Ready Below</h2>
+          <p class="diagnosis-p">
+            You can use all 4 interactive modules right now, or take the 4-minute audit above anytime to get your personalized Stay, Shift, or Quit verdict.
+          </p>
+        </div>
+
+        <!-- PAYWALL BOX (Shown when locked) -->
+        <div id="paywallBox" class="paywall-box">
+          <span class="pill pill-coral" style="margin-bottom:10px;">COMPLETE ACTION KIT</span>
+          <h2 class="section-serif">Unlock Your Complete Stay, Shift, or Quit Toolkit</h2>
+          <p style="margin:8px 0 0; font-size:0.95rem; color:var(--ink-muted);">
+            Stop agonizing on Sunday nights. Get the exact scripts, 30-day experiments, and energy-protection plan to take back control starting tomorrow.
+          </p>
+
+          <ul class="paywall-list">
+            <li><strong>1. 15+ Workplace Scripts</strong>Soft / Firm / Executive templates for Slack &amp; email.</li>
+            <li><strong>2. 30-Day Pressure Test</strong>3 low-risk experiments to see if your job can actually change.</li>
+            <li><strong>3. Quiet Exit Playbook</strong>Dial back from 120% to 80% safely + 90-day exit prep checklist.</li>
+            <li><strong>4. 5-Min Shutdown Ritual</strong>Interactive daily checklist to stop the Sunday Scaries.</li>
+          </ul>
+
+          <a href="https://payhip.com/b/qyPb7" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width:100%;">
+            Unlock Full Toolkit — $12.99 →
+          </a>
+
+          <hr class="unlock-divider" />
+
+          <div>
+            <label for="unlockCodeInput" style="display:block; font-size:0.88rem; font-weight:800;">
+              Already purchased? Enter your unlock code from your PDF receipt:
+            </label>
+            <div class="unlock-form">
+              <input id="unlockCodeInput" class="unlock-input" type="text" placeholder="Enter your unlock code" autocomplete="off" />
+              <button id="btnUnlockSubmit" class="btn btn-secondary" type="button">Unlock</button>
+            </div>
+            <div id="unlockFeedback" class="unlock-feedback" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <!-- UNLOCKED 4-MODULE TOOLKIT (Shown when unlocked) -->
+        <div id="unlockedToolkit" class="toolkit-section hidden">
+          <div class="toolkit-header">
+            <div>
+              <h2 class="section-serif">Your Interactive Toolkit</h2>
+              <p style="margin:4px 0 0; font-size:0.88rem; color:var(--ink-muted);">All progress and checklists save automatically on this device.</p>
+            </div>
+            <span class="pill pill-emerald">Unlocked ✓</span>
+          </div>
+
+          <!-- MODULE 1: 15+ SCRIPTS -->
+          <div class="module-block">
+            <div class="module-kicker">Module 01 · Word-for-Word Templates</div>
+            <h3 class="module-title">15 Workplace Boundary &amp; Pushback Scripts</h3>
+            <p class="module-desc">Switch tones below to match your workplace culture, then copy and customize in seconds.</p>
+
+            <div class="tone-switcher" role="tablist" aria-label="Script Tone">
+              <button class="tone-btn active" data-tone="soft" type="button">Soft</button>
+              <button class="tone-btn" data-tone="firm" type="button">Firm</button>
+              <button class="tone-btn" data-tone="executive" type="button">Executive</button>
+            </div>
+
+            <div id="paidScriptsContainer"></div>
+          </div>
+
+          <!-- MODULE 2: 30-DAY PRESSURE TEST -->
+          <div class="module-block">
+            <div class="module-kicker">Module 02 · Objective Evidence</div>
+            <h3 class="module-title">The 30-Day Stay-or-Shift Pressure Test</h3>
+            <p class="module-desc">Before making a major career move, run these 3 low-risk experiments and log how your manager or team responds.</p>
+            <div id="experimentsContainer"></div>
+            <div id="experimentsVerdict" class="mini-verdict-bar"></div>
+          </div>
+
+          <!-- MODULE 3: QUIET EXIT & ENERGY PROTECTION -->
+          <div class="module-block">
+            <div class="module-kicker">Module 03 · Sustainable Pacing &amp; Exit Prep</div>
+            <h3 class="module-title">The Quiet Exit &amp; Energy Protection Playbook</h3>
+            <p class="module-desc"><strong>Part A:</strong> How to safely dial back from 120% burnout mode to a sustainable 80% without triggering backlash.</p>
+
+            <div class="rules-grid">
+              <div class="rule-item">
+                <strong>1. Protect High-Visibility Deliverables</strong>
+                Keep your core KPIs and executive-facing work at 95%, and cut invisible perfectionism on low-impact internal tasks to 70%.
+              </div>
+              <div class="rule-item">
+                <strong>2. Replace "Yes" with "Trade-Offs"</strong>
+                Never flatly refuse without context. Always ask: "Which current priority should move down so I can take this on?"
+              </div>
+              <div class="rule-item">
+                <strong>3. Add a 20-Minute Response Buffer</strong>
+                Stop answering non-urgent Slack pings in 30 seconds. Train your team to expect calm, batched replies instead of instant availability.
+              </div>
+              <div class="rule-item">
+                <strong>4. Document Quietly, Never Vent</strong>
+                Keep a private weekly log of shipped wins and scope changes. Stay neutral and professional in meetings while you protect your energy.
+              </div>
+            </div>
+
+            <p class="module-desc" style="margin-bottom:12px;"><strong>Part B:</strong> Interactive 90-Day Clean Exit Prep Checklist (saved locally):</p>
+            <div id="exitChecklistContainer" class="checklist-group"></div>
+          </div>
+
+          <!-- MODULE 4: 5-MINUTE SHUTDOWN CHECKLIST -->
+          <div class="module-block">
+            <div class="module-kicker">Module 04 · Daily Nervous-System Reset</div>
+            <div class="shutdown-top">
+              <div>
+                <h3 class="module-title" style="margin-bottom:4px;">5-Minute Workday Shutdown &amp; Sunday-Scaries Checklist</h3>
+                <p class="module-desc" style="margin:0;">Close open mental loops at the end of your workday so work stops bleeding into your evenings.</p>
+              </div>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <span id="shutdownCounter" class="pill pill-yellow">0 / 6 Completed</span>
+                <button id="btnResetShutdown" class="btn btn-secondary btn-sm" type="button">Reset for Tomorrow</button>
+              </div>
+            </div>
+            <div id="shutdownChecklistContainer" class="checklist-group"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER DISCLAIMER -->
+    <footer class="footer-disclaimer">
+      Disclaimer: This audit and script kit is an educational self-reflection and workplace communication tool. It does not constitute clinical diagnosis, psychotherapy, medical advice, legal counsel, or formal HR advice.
+    </footer>
+  </div>
+
+  <script>
+    /* ============================================================
+       DATA & CONFIGURATION
+       ============================================================ */
+    const STORAGE_KEYS = {
+      ANSWERS: 'ssq_answers_v1',
+      UNLOCKED: 'ssq_unlocked_v1',
+      EXPERIMENTS: 'ssq_experiments_v1',
+      EXIT_CHECKS: 'ssq_exit_checks_v1',
+      SHUTDOWN_CHECKS: 'ssq_shutdown_checks_v1'
+    };
+
+    const VALID_CODE = 'RESET2026';
+
+    const DIMENSIONS = {
+      d1: { name: 'Workload & Recovery Debt', color: '#E85D3F' },
+      d2: { name: 'Boundary Erosion & Over-Functioning', color: '#F4C430' },
+      d3: { name: 'Agency & Growth Alignment', color: '#3B82F6' },
+      d4: { name: 'Leadership & Cultural Friction', color: '#1E1E1E' }
+    };
+
+    const QUESTIONS = [
+      // Dimension 1: Workload & Recovery Debt (Q1-Q5)
+      { id: 0, dim: 'd1', text: 'Even after a full weekend or days off, I wake up Monday feeling just as depleted as when I logged off Friday.' },
+      { id: 1, dim: 'd1', text: 'My "Sunday Scaries" start hours before the workweek begins, making it hard to actually relax.' },
+      { id: 2, dim: 'd1', text: 'My workload regularly requires me to skip breaks, work late, or sacrifice sleep just to stay afloat.' },
+      { id: 3, dim: 'd1', text: 'I catch myself feeling numb, irritable, or mentally foggy during tasks I used to handle effortlessly.' },
+      { id: 4, dim: 'd1', text: 'Taking a single sick day or vacation feels stressful because nobody covers my work and it just piles up.' },
+
+      // Dimension 2: Boundary Erosion & Over-Functioning (Q6-Q10)
+      { id: 5, dim: 'd2', text: 'I answer Slack messages, Teams pings, or emails after hours because I feel guilty leaving people waiting.' },
+      { id: 6, dim: 'd2', text: "When a teammate drops the ball or a process is broken, I automatically step in to fix it—even when it's not my job." },
+      { id: 7, dim: 'd2', text: 'I say "yes" to last-minute requests or scope creep before checking my actual capacity.' },
+      { id: 8, dim: 'd2', text: 'I feel anxious or apologetic when I have to push back on an unrealistic deadline.' },
+      { id: 9, dim: 'd2', text: "People come to me first for urgent favors because they know I'll absorb the pressure without complaining." },
+
+      // Dimension 3: Agency & Growth Alignment (Q11-Q15)
+      { id: 10, dim: 'd3', text: "I feel like I've outgrown my current role, and most of my week is spent on repetitive maintenance rather than meaningful work." },
+      { id: 11, dim: 'd3', text: "I have very little say in how my priorities are set, and my calendar is constantly hijacked by other people's emergencies." },
+      { id: 12, dim: 'd3', text: 'When I look at the next 12 months in this role, I feel dread or boredom instead of curiosity or momentum.' },
+      { id: 13, dim: 'd3', text: 'My skills, contributions, or career goals feel invisible or undervalued in my current position.' },
+      { id: 14, dim: 'd3', text: 'I spend significant energy wishing I were doing different work, not just less of the same work.' },
+
+      // Dimension 4: Leadership & Cultural Friction (Q16-Q20)
+      { id: 15, dim: 'd4', text: 'When I raise bandwidth concerns or set a reasonable boundary, leadership ignores it, guilt-trips me, or penalizes me subtly.' },
+      { id: 16, dim: 'd4', text: 'Everything is treated as an "urgent emergency," and priorities shift constantly without dropping older tasks.' },
+      { id: 17, dim: 'd4', text: 'The people who get rewarded or promoted here are the ones who burn themselves out or play politics—not the ones who work sustainably.' },
+      { id: 18, dim: 'd4', text: 'I feel on edge around my manager or leadership because expectations are unclear, inconsistent, or unpredictable.' },
+      { id: 19, dim: 'd4', text: 'Watching how leadership treats burnout tells me this environment will not realistically change, even if I set better boundaries.' }
+    ];
+
+    const SCALE_OPTIONS = [
+      { value: 0, label: 'Rarely / Never' },
+      { value: 1, label: 'Sometimes' },
+      { value: 2, label: 'Often' },
+      { value: 3, label: 'Almost Always' }
+    ];
+
+    const ARCHETYPES = {
+      trapped: {
+        verdict: 'VERDICT: PLAN YOUR QUIT',
+        pillClass: 'pill-coral',
+        name: 'The Structurally Trapped',
+        p1: 'Your exhaustion is not a personal time-management flaw—it is a rational reaction to a high-friction system. When leadership treats every request as an emergency and quietly penalizes boundaries, no amount of meditation or better calendar hygiene will fix the root cause.',
+        p2: 'Your blindspot right now is waiting for the company to magically change or trying to "earn" respect by working even harder. Your real priority is energy containment: stop over-investing in a broken system, protect your nervous system, and build a calm, strategic exit plan.',
+        freeScriptTitle: 'The "Protect My Energy While Planning" Priority Reset',
+        freeScript: 'Hi [Manager Name], I want to make sure my time is focused on the highest-impact deliverables this week. With [New Task] added, my plate is at capacity. Between [Project A] and [New Task], which one should take top priority while I move the other to next week?'
+      },
+      absorber: {
+        verdict: 'VERDICT: PROTECT & TEST',
+        pillClass: 'pill-coral',
+        name: 'The Quietly Depleted Absorber',
+        p1: 'You are caught in a dangerous overlap: high personal over-functioning inside a shaky or demanding environment. You have been absorbing dropped balls, answering after hours, and shielding others from chaos—at the direct expense of your own recovery.',
+        p2: 'Before you rage-quit or burn out completely, you need clean data. Stop operating at 120% immediately and run a 30-day boundary pressure test. If leadership adapts when you set firm limits, this job may be salvageable; if they retaliate, you will leave with zero guilt.',
+        freeScriptTitle: 'The "Stop Absorbing Emergencies" Boundary Reset',
+        freeScript: "Thanks for flagging this, [Name]. I'm heads-down on [Core Deliverable] today and won't be able to jump in until [Day/Time]. If it's time-sensitive before then, [Teammate/Manager] can help reroute it."
+      },
+      outgrown: {
+        verdict: 'VERDICT: SHIFT INTERNALLY',
+        pillClass: 'pill-yellow',
+        name: 'The Outgrown Contributor',
+        p1: 'Your culture isn’t necessarily toxic, which is why you might feel guilty for being so drained. You are experiencing "alignment burnout"—spending your best energy on repetitive maintenance, low-autonomy tasks, or a role you have already outgrown.',
+        p2: 'Your blindspot is assuming your only options are enduring boredom or quitting tomorrow. Because your leadership friction is relatively manageable, you have strong leverage to pitch a role redesign, drop legacy busywork, or explore an internal shift first.',
+        freeScriptTitle: 'The "Scope & Growth Alignment" Opener',
+        freeScript: "Hi [Manager Name], I'd love to dedicate 15 minutes in our next 1:1 to talk about my scope for the next two quarters. I've streamlined [Current Responsibility] and have capacity to shift more energy toward [Higher-Impact Area]—I'd love your input on how we can make that transition."
+      },
+      keeper: {
+        verdict: 'VERDICT: STAY & RESET',
+        pillClass: 'pill-emerald',
+        name: 'The Over-Extended Keeper',
+        p1: 'Good news: you likely do not need to blow up your career or quit your job. The core environment is workable, but your boundaries have quietly eroded. Saying yes too fast, checking Slack at night, and rescuing everyone else have drained your battery.',
+        p2: 'Your blindspot is assuming that setting boundaries will make you look uncommitted. In reality, high performers protect their focus. Reclaim your off-hours, force explicit trade-offs when new work appears, and watch your energy rebound within weeks.',
+        freeScriptTitle: 'The "Warm & Clear Capacity Check"',
+        freeScript: "I'd love to help with [Request]! Right now I'm committed to finishing [Priority A] by [Date]. I can realistically take this on starting [Next Available Day]—does that timeline work for you?"
+      }
+    };
+
+    const PAID_SCRIPTS = [
+      {
+        title: '1. Pushing Back on Scope Creep / Last-Minute Add-Ons',
+        soft: "I'm happy to fold [New Request] into the plan! Since my week is currently full with [Project A] and [Project B], would you prefer I start on this [Day] or push [Project B] out by a couple of days?",
+        firm: "I don't have capacity to add [New Request] without impacting [Project A]. Let me know which deliverable you'd like me to deprioritize so I can adjust the timeline accordingly.",
+        executive: "Adding [New Request] expands the original scope by roughly [X hours/days]. To protect the [Date] launch of [Project A], I recommend logging this for Phase 2—unless you'd like to formally shift the launch date."
+      },
+      {
+        title: '2. Setting an After-Hours / Weekend Communication Boundary',
+        soft: "Just a quick heads-up that I'm stepping away from Slack/email after [6:00 PM] so I can recharge and come back sharp tomorrow. Feel free to message anytime and I'll jump right on it first thing in the morning!",
+        firm: "I'm offline after [6:00 PM] and on weekends. I saw your note this morning and am reviewing it now—I'll have an update for you by [Time].",
+        executive: "To keep our focus high during core hours, I batch non-urgent messages between [9 AM–5 PM]. If there is a true production/client emergency outside those hours, please text/call me directly; otherwise I'll handle everything at [9 AM]."
+      },
+      {
+        title: '3. Neutralizing "Fake Urgency" (Forcing Trade-Offs)',
+        soft: "Got it—I want to make sure this gets the attention it deserves. When do you truly need a first draft vs. the final version so I can slot it in smoothly?",
+        firm: "Right now I have three items marked urgent: [A], [B], and [C]. I can realistically deliver one today. Please confirm which one is #1 so I can execute cleanly.",
+        executive: "Treating all three streams as P0 creates quality risk across the board. My recommendation is shipping [A] today, [B] Thursday, and moving [C] to Monday. Please flag by [Time] if you'd like to re-stack that order."
+      },
+      {
+        title: "4. Declining a Coworker's Dropped Ball / Non-Job Task",
+        soft: "I wish I could jump in and cover this, [Name], but my plate is completely maxed out with [My Deliverable] today. Have you checked with [Owner/Manager] on how to reassign it?",
+        firm: "I'm not able to take over [Task]—my focus is locked on [My Core Priority] this week. Since [Task] sits under [Team/Role], it's best routed back to [Owner] or flagged in standup.",
+        executive: "Stepping in on [Task] would pull me off [Strategic Deliverable], which is my primary KPI this sprint. Let's keep ownership with [Role/Team] so the bandwidth gap stays visible to leadership."
+      },
+      {
+        title: '5. Asking Your Manager for Resources or Reprioritization',
+        soft: "Hi [Manager], I'm really proud of what we've shipped lately, and I want to keep our quality high. My current workload is running about 20% over sustainable capacity—could we spend 10 minutes in our 1:1 looking at what we can pause or delegate?",
+        firm: "I want to flag a bandwidth constraint early before it impacts deadlines. With [X] and [Y] running simultaneously, I need either additional support on [Task] or a clear decision on what moves to next month.",
+        executive: "At our current resourcing level, we can hit [Goal A] and [Goal B] on schedule, or we can add [Goal C] with [Contractor/Support]. Which option best aligns with your Q[X] priorities?"
+      }
+    ];
+
+    const EXPERIMENTS = [
+      {
+        id: 'exp1',
+        title: 'Experiment 1 (Week 1–2): The Priority Trade-Off Test',
+        action: 'The next time a new "urgent" task lands on your desk, do not absorb it silently. Reply calmly asking which existing task should move down.',
+        green: 'Your manager actually picks a priority or adjusts a deadline without guilt-tripping you.',
+        red: 'They say "everything is top priority," ignore the question, or imply you should just work later.'
+      },
+      {
+        id: 'exp2',
+        title: 'Experiment 2 (Week 2–3): The Off-Hours Silence Test',
+        action: 'Mute work notifications after your end-of-day cutoff for 10 consecutive workdays. Reply calmly the next morning without over-apologizing.',
+        green: 'Nothing catches fire, and people naturally adapt to your core working hours.',
+        red: 'You receive passive-aggressive follow-ups, escalations, or subtle penalties for not being on-call.'
+      },
+      {
+        id: 'exp3',
+        title: 'Experiment 3 (Week 3–4): The Growth & Scope Alignment Ask',
+        action: 'Bring one concrete proposal to your 1:1 to drop a low-value task or shift 20% of your week toward work that energizes you.',
+        green: 'Your manager engages constructively and agrees to a concrete trial or timeline.',
+        red: 'Your ask is dismissed, endlessly deferred, or met with "we just need you to keep doing what you’re doing."'
+      }
+    ];
+
+    const EXIT_CHECKLIST = [
+      'Start a private "Brag Doc" on your personal device logging key metrics, launches, and revenue/time saved.',
+      'Save non-confidential work samples or anonymized case studies (strictly respecting NDA/IP rules).',
+      'Quietly update your resume and LinkedIn headline/summary (turn off "Share with network" notifications).',
+      'Calculate your financial runway (3–6 months of core expenses) and review benefits/PTO payout policies.',
+      'Reach out to 5 warm contacts or former colleagues for low-pressure coffee chats—before you need a referral.',
+      'Schedule 2 hours per week of protected "CEO of My Career" time to research target roles and companies.'
+    ];
+
+    const SHUTDOWN_CHECKLIST = [
+      'Brain-dump tomorrow’s Top 3 priorities onto paper or a notes app so your brain stops rehearsing them.',
+      'Check tomorrow’s calendar once so there are no morning surprises.',
+      'Close all work browser tabs, Slack, Teams, and email windows.',
+      'Toggle Do Not Disturb / mute work notifications on your phone until morning.',
+      'Say a physical shutdown cue out loud (e.g., "Shutdown complete") and step away from your desk.',
+      'Do one 5-minute physical transition (walk outside, stretch, change clothes, or wash your face).'
+    ];
+
+    /* ============================================================
+       STATE MANAGEMENT
+       ============================================================ */
+    let answers = new Array(QUESTIONS.length).fill(null);
+    let currentQ = 0;
+    let isUnlocked = false;
+    let currentTone = 'soft';
+    let experimentStates = { exp1: 'none', exp2: 'none', exp3: 'none' };
+    let exitChecks = {};
+    let shutdownChecks = {};
+    let autoAdvanceTimer = null;
+
+    function loadState() {
+      try {
+        const savedAns = localStorage.getItem(STORAGE_KEYS.ANSWERS);
+        if (savedAns) {
+          const parsed = JSON.parse(savedAns);
+          if (Array.isArray(parsed) && parsed.length === QUESTIONS.length) {
+            answers = parsed;
+          }
+        }
+        isUnlocked = localStorage.getItem(STORAGE_KEYS.UNLOCKED) === 'true';
+
+        const savedExp = localStorage.getItem(STORAGE_KEYS.EXPERIMENTS);
+        if (savedExp) experimentStates = Object.assign(experimentStates, JSON.parse(savedExp));
+
+        const savedExit = localStorage.getItem(STORAGE_KEYS.EXIT_CHECKS);
+        if (savedExit) exitChecks = JSON.parse(savedExit);
+
+        const savedShut = localStorage.getItem(STORAGE_KEYS.SHUTDOWN_CHECKS);
+        if (savedShut) shutdownChecks = JSON.parse(savedShut);
+      } catch (e) {
+        // Fallback silently if storage is restricted
+      }
+
+      // Check URL auto-unlock query parameter (?unlock=reset2026)
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const unlockParam = params.get('unlock');
+        if (unlockParam && unlockParam.trim().toUpperCase() === VALID_CODE) {
+          isUnlocked = true;
+          localStorage.setItem(STORAGE_KEYS.UNLOCKED, 'true');
+        }
+      } catch (e) {}
+    }
+
+    function saveAnswers() {
+      try { localStorage.setItem(STORAGE_KEYS.ANSWERS, JSON.stringify(answers)); } catch (e) {}
+    }
+
+    function hasCompletedAudit() {
+      return answers.every(a => typeof a === 'number');
+    }
+
+    /* ============================================================
+       CLIPBOARD HELPER (iFrame-safe)
+       ============================================================ */
+    function copyTextToClipboard(text, btnElement) {
+      const originalText = btnElement.textContent;
+      const showCopied = () => {
+        btnElement.textContent = 'Copied ✓';
+        btnElement.style.backgroundColor = '#1D8A56';
+        btnElement.style.color = '#FFFFFF';
+        setTimeout(() => {
+          btnElement.textContent = originalText;
+          btnElement.style.backgroundColor = '';
+          btnElement.style.color = '';
+        }, 1600);
+      };
+
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showCopied();
+      } catch (err) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(showCopied).catch(() => {});
+        }
+      } finally {
+        document.body.removeChild(ta);
+      }
+    }
+
+    /* ============================================================
+       VIEW NAVIGATION
+       ============================================================ */
+    function showView(viewId) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.getElementById(viewId).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function refreshLandingUI() {
+      const headerBadge = document.getElementById('headerUnlockedBadge');
+      const btnViewSaved = document.getElementById('btnViewSaved');
+      const btnJumpToolkit = document.getElementById('btnJumpToolkit');
+
+      if (isUnlocked) {
+        headerBadge.classList.remove('hidden');
+        btnJumpToolkit.classList.remove('hidden');
+      } else {
+        headerBadge.classList.add('hidden');
+        btnJumpToolkit.classList.add('hidden');
+      }
+
+      if (hasCompletedAudit()) {
+        btnViewSaved.classList.remove('hidden');
+      } else {
+        btnViewSaved.classList.add('hidden');
+      }
+    }
+
+    /* ============================================================
+       QUIZ RENDERING & LOGIC
+       ============================================================ */
+    function renderQuestion() {
+      const q = QUESTIONS[currentQ];
+      const dim = DIMENSIONS[q.dim];
+
+      document.getElementById('quizCounter').textContent = `Question ${currentQ + 1} of ${QUESTIONS.length}`;
+      document.getElementById('quizDimBadge').textContent = dim.name;
+      document.getElementById('quizProgressFill').style.width = `${((currentQ + 1) / QUESTIONS.length) * 100}%`;
+      document.getElementById('questionText').textContent = q.text;
+
+      const optionsContainer = document.getElementById('optionsList');
+      optionsContainer.innerHTML = '';
+
+      SCALE_OPTIONS.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'option-btn' + (answers[currentQ] === opt.value ? ' selected' : '');
+        btn.innerHTML = `<span>${opt.label}</span><span class="option-score-dot">${opt.value}</span>`;
+        btn.addEventListener('click', () => handleOptionSelect(opt.value, btn));
+        optionsContainer.appendChild(btn);
+      });
+
+      document.getElementById('btnPrevQ').style.visibility = currentQ === 0 ? 'hidden' : 'visible';
+    }
+
+    function handleOptionSelect(val, clickedBtn) {
+      if (autoAdvanceTimer) clearTimeout(autoAdvanceTimer);
+      answers[currentQ] = val;
+      saveAnswers();
+
+      document.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+      clickedBtn.classList.add('selected');
+
+      autoAdvanceTimer = setTimeout(() => {
+        if (currentQ < QUESTIONS.length - 1) {
+          currentQ++;
+          renderQuestion();
+        } else {
+          renderResultsView(false);
+          showView('viewResults');
+        }
+      }, 220);
+    }
+
+    /* ============================================================
+       SCORING & RESULTS RENDERING
+       ============================================================ */
+    function computeScores() {
+      const scores = { d1: 0, d2: 0, d3: 0, d4: 0 };
+      QUESTIONS.forEach((q, idx) => {
+        const val = typeof answers[idx] === 'number' ? answers[idx] : 0;
+        scores[q.dim] += val;
+      });
+      const total = scores.d1 + scores.d2 + scores.d3 + scores.d4;
+      return { ...scores, total };
+    }
+
+    function getArchetypeKey(s) {
+      if (s.d4 >= 10 || (s.d4 >= 8 && s.d3 >= 9 && s.total >= 36)) {
+        return 'trapped';
+      }
+      if (s.total >= 34 && s.d2 >= 8 && s.d4 >= 6) {
+        return 'absorber';
+      }
+      if (s.d3 >= 9 && s.d4 <= 8) {
+        return 'outgrown';
+      }
+      return 'keeper';
+    }
+
+    function renderResultsView(scrollToToolkit) {
+      const completed = hasCompletedAudit();
+      const resultsWrapper = document.getElementById('auditResultsWrapper');
+      const noQuizBanner = document.getElementById('noQuizYetBanner');
+
+      if (completed) {
+        resultsWrapper.classList.remove('hidden');
+        noQuizBanner.classList.add('hidden');
+
+        const s = computeScores();
+        const key = getArchetypeKey(s);
+        const arch = ARCHETYPES[key];
+
+        const vBadge = document.getElementById('verdictBadge');
+        vBadge.textContent = arch.verdict;
+        vBadge.className = `pill ${arch.pillClass}`;
+
+        document.getElementById('totalScoreChip').textContent = `Burnout Index: ${s.total} / 60`;
+        document.getElementById('archetypeTitle').textContent = arch.name;
+        document.getElementById('diagnosisP1').textContent = arch.p1;
+        document.getElementById('diagnosisP2').textContent = arch.p2;
+
+        // Render 4 Dimension Bars
+        const barsContainer = document.getElementById('dimensionBarsContainer');
+        barsContainer.innerHTML = '';
+        ['d1', 'd2', 'd3', 'd4'].forEach(dimKey => {
+          const score = s[dimKey];
+          const pct = Math.round((score / 15) * 100);
+          let lvlLabel = 'Low';
+          let lvlClass = 'lvl-low';
+          if (score >= 10) { lvlLabel = 'High'; lvlClass = 'lvl-high'; }
+          else if (score >= 5) { lvlLabel = 'Moderate'; lvlClass = 'lvl-mod'; }
+
+          const row = document.createElement('div');
+          row.className = 'dim-row';
+          row.innerHTML = `
+            <div class="dim-label-row">
+              <span>${DIMENSIONS[dimKey].name}</span>
+              <span>
+                <span class="dim-level ${lvlClass}">${lvlLabel}</span>
+                <strong style="margin-left:6px;">${pct}%</strong>
+              </span>
+            </div>
+            <div class="dim-track">
+              <div class="dim-fill" style="width:${pct}%; background-color:${DIMENSIONS[dimKey].color};"></div>
+            </div>
+          `;
+          barsContainer.appendChild(row);
+        });
+
+        // Free Script
+        document.getElementById('freeScriptTitle').textContent = arch.freeScriptTitle;
+        document.getElementById('freeScriptBody').textContent = arch.freeScript;
+        const copyFreeBtn = document.getElementById('btnCopyFreeScript');
+        copyFreeBtn.onclick = () => copyTextToClipboard(arch.freeScript, copyFreeBtn);
+      } else {
+        resultsWrapper.classList.add('hidden');
+        noQuizBanner.classList.remove('hidden');
+      }
+
+      updateUnlockUI();
+      refreshLandingUI();
+
+      if (scrollToToolkit) {
+        setTimeout(() => {
+          const target = document.getElementById('unlockedToolkit');
+          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 120);
+      }
+    }
+
+    /* ============================================================
+       PAYWALL & UNLOCKED TOOLKIT RENDERING
+       ============================================================ */
+    function updateUnlockUI() {
+      const paywallBox = document.getElementById('paywallBox');
+      const toolkitEl = document.getElementById('unlockedToolkit');
+
+      if (isUnlocked) {
+        paywallBox.classList.add('hidden');
+        toolkitEl.classList.remove('hidden');
+        renderPaidScripts();
+        renderExperiments();
+        renderExitChecklist();
+        renderShutdownChecklist();
+      } else {
+        paywallBox.classList.remove('hidden');
+        toolkitEl.classList.add('hidden');
+      }
+    }
+
+    function handleUnlockSubmit() {
+      const input = document.getElementById('unlockCodeInput');
+      const feedback = document.getElementById('unlockFeedback');
+      const entered = (input.value || '').trim().toUpperCase();
+
+      if (entered === VALID_CODE) {
+        isUnlocked = true;
+        try { localStorage.setItem(STORAGE_KEYS.UNLOCKED, 'true'); } catch (e) {}
+        feedback.textContent = 'Unlocked ✓ Opening your complete toolkit...';
+        feedback.className = 'unlock-feedback feedback-success';
+        updateUnlockUI();
+        refreshLandingUI();
+        setTimeout(() => {
+          document.getElementById('unlockedToolkit').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 150);
+      } else {
+        feedback.textContent = 'Code not recognized. Please check the unlock code in your PDF receipt and try again.';
+        feedback.className = 'unlock-feedback feedback-error';
+      }
+    }
+
+    // Module 1: 15 Scripts
+    function renderPaidScripts() {
+      const container = document.getElementById('paidScriptsContainer');
+      container.innerHTML = '';
+
+      PAID_SCRIPTS.forEach(item => {
+        const scriptText = item[currentTone];
+        const card = document.createElement('div');
+        card.className = 'paid-script-item';
+
+        const top = document.createElement('div');
+        top.className = 'paid-script-top';
+
+        const titleEl = document.createElement('div');
+        titleEl.className = 'paid-script-title';
+        titleEl.textContent = item.title;
+
+        const copyBtn = document.createElement('button');
+        copyBtn.type = 'button';
+        copyBtn.className = 'btn btn-secondary btn-sm';
+        copyBtn.textContent = 'Copy';
+        copyBtn.addEventListener('click', () => copyTextToClipboard(scriptText, copyBtn));
+
+        top.appendChild(titleEl);
+        top.appendChild(copyBtn);
+
+        const quote = document.createElement('p');
+        quote.className = 'script-quote';
+        quote.textContent = scriptText;
+
+        card.appendChild(top);
+        card.appendChild(quote);
+        container.appendChild(card);
+      });
+    }
+
+    // Module 2: 30-Day Pressure Test
+    function renderExperiments() {
+      const container = document.getElementById('experimentsContainer');
+      container.innerHTML = '';
+
+      EXPERIMENTS.forEach(exp => {
+        const state = experimentStates[exp.id] || 'none';
+        const card = document.createElement('div');
+        card.className = 'exp-card';
+        card.innerHTML = `
+          <div style="font-weight:800; font-size:0.96rem; margin-bottom:6px;">${exp.title}</div>
+          <div style="font-size:0.88rem; color:var(--ink-muted);"><strong>What to do:</strong> ${exp.action}</div>
+          <div class="exp-flags">
+            <div class="flag-box flag-green"><strong>Green Flag (Stay/Shift):</strong> ${exp.green}</div>
+            <div class="flag-box flag-red"><strong>Red Flag (Quit Signal):</strong> ${exp.red}</div>
+          </div>
+          <div class="exp-status-row">
+            <span style="font-size:0.8rem; font-weight:800;">Result:</span>
+            <button type="button" class="status-chip ${state === 'none' ? 'active-none' : ''}" data-exp="${exp.id}" data-val="none">Not Started</button>
+            <button type="button" class="status-chip ${state === 'green' ? 'active-green' : ''}" data-exp="${exp.id}" data-val="green">Green Flag ✓</button>
+            <button type="button" class="status-chip ${state === 'red' ? 'active-red' : ''}" data-exp="${exp.id}" data-val="red">Red Flag ✕</button>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+
+      container.querySelectorAll('.status-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-exp');
+          const val = btn.getAttribute('data-val');
+          experimentStates[id] = val;
+          try { localStorage.setItem(STORAGE_KEYS.EXPERIMENTS, JSON.stringify(experimentStates)); } catch (e) {}
+          renderExperiments();
+        });
+      });
+
+      // Mini verdict tally
+      const vals = Object.values(experimentStates);
+      const greens = vals.filter(v => v === 'green').length;
+      const reds = vals.filter(v => v === 'red').length;
+      const verdictEl = document.getElementById('experimentsVerdict');
+
+      if (greens === 0 && reds === 0) {
+        verdictEl.textContent = 'Tracker Verdict: Log your results above as you run each experiment to see your objective Stay vs. Quit signal.';
+      } else if (reds >= 2) {
+        verdictEl.textContent = `Tracker Verdict (${greens} Green · ${reds} Red): Strong Quit Signal — leadership is resisting basic healthy boundaries. Prioritize Module 3.`;
+      } else if (greens >= 2 && reds === 0) {
+        verdictEl.textContent = `Tracker Verdict (${greens} Green · ${reds} Red): Strong Stay / Shift Signal — your environment can respect boundaries when you hold them.`;
+      } else {
+        verdictEl.textContent = `Tracker Verdict (${greens} Green · ${reds} Red): Mixed Signal — keep protecting your 80% pace and finish all 3 experiments before deciding.`;
+      }
+    }
+
+    // Module 3: 90-Day Exit Checklist
+    function renderExitChecklist() {
+      const container = document.getElementById('exitChecklistContainer');
+      container.innerHTML = '';
+
+      EXIT_CHECKLIST.forEach((text, idx) => {
+        const key = `exit_${idx}`;
+        const isChecked = !!exitChecks[key];
+        const label = document.createElement('label');
+        label.className = 'check-row' + (isChecked ? ' checked' : '');
+        label.innerHTML = `
+          <input type="checkbox" ${isChecked ? 'checked' : ''} />
+          <span class="check-text">${text}</span>
+        `;
+        const cb = label.querySelector('input');
+        cb.addEventListener('change', () => {
+          exitChecks[key] = cb.checked;
+          try { localStorage.setItem(STORAGE_KEYS.EXIT_CHECKS, JSON.stringify(exitChecks)); } catch (e) {}
+          renderExitChecklist();
+        });
+        container.appendChild(label);
+      });
+    }
+
+    // Module 4: 5-Minute Shutdown Checklist
+    function renderShutdownChecklist() {
+      const container = document.getElementById('shutdownChecklistContainer');
+      container.innerHTML = '';
+      let doneCount = 0;
+
+      SHUTDOWN_CHECKLIST.forEach((text, idx) => {
+        const key = `shut_${idx}`;
+        const isChecked = !!shutdownChecks[key];
+        if (isChecked) doneCount++;
+
+        const label = document.createElement('label');
+        label.className = 'check-row' + (isChecked ? ' checked' : '');
+        label.innerHTML = `
+          <input type="checkbox" ${isChecked ? 'checked' : ''} />
+          <span class="check-text">${text}</span>
+        `;
+        const cb = label.querySelector('input');
+        cb.addEventListener('change', () => {
+          shutdownChecks[key] = cb.checked;
+          try { localStorage.setItem(STORAGE_KEYS.SHUTDOWN_CHECKS, JSON.stringify(shutdownChecks)); } catch (e) {}
+          renderShutdownChecklist();
+        });
+        container.appendChild(label);
+      });
+
+      const counterEl = document.getElementById('shutdownCounter');
+      counterEl.textContent = `${doneCount} / ${SHUTDOWN_CHECKLIST.length} Completed`;
+      counterEl.className = doneCount === SHUTDOWN_CHECKLIST.length ? 'pill pill-emerald' : 'pill pill-yellow';
+    }
+
+    /* ============================================================
+       EVENT LISTENERS & INIT
+       ============================================================ */
+    function init() {
+      loadState();
+      refreshLandingUI();
+
+      // Landing buttons
+      document.getElementById('btnStartAudit').addEventListener('click', () => {
+        currentQ = 0;
+        renderQuestion();
+        showView('viewQuiz');
+      });
+
+      document.getElementById('btnViewSaved').addEventListener('click', () => {
+        renderResultsView(false);
+        showView('viewResults');
+      });
+
+      document.getElementById('btnJumpToolkit').addEventListener('click', () => {
+        renderResultsView(true);
+        showView('viewResults');
+      });
+
+      // Quiz navigation
+      document.getElementById('btnPrevQ').addEventListener('click', () => {
+        if (currentQ > 0) {
+          currentQ--;
+          renderQuestion();
+        }
+      });
+
+      document.getElementById('btnBackHome').addEventListener('click', () => {
+        refreshLandingUI();
+        showView('viewLanding');
+      });
+
+      // Results navigation
+      document.getElementById('btnRetake').addEventListener('click', () => {
+        answers = new Array(QUESTIONS.length).fill(null);
+        saveAnswers();
+        currentQ = 0;
+        renderQuestion();
+        showView('viewQuiz');
+      });
+
+      document.getElementById('btnHomeFromRes').addEventListener('click', () => {
+        refreshLandingUI();
+        showView('viewLanding');
+      });
+
+      document.getElementById('btnTakeQuizFromToolkit').addEventListener('click', () => {
+        currentQ = 0;
+        renderQuestion();
+        showView('viewQuiz');
+      });
+
+      // Unlock submit
+      document.getElementById('btnUnlockSubmit').addEventListener('click', handleUnlockSubmit);
+      document.getElementById('unlockCodeInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') handleUnlockSubmit();
+      });
+
+      // Tone switcher
+      document.querySelectorAll('.tone-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentTone = btn.getAttribute('data-tone');
+          document.querySelectorAll('.tone-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          renderPaidScripts();
+        });
+      });
+
+      // Reset daily shutdown
+      document.getElementById('btnResetShutdown').addEventListener('click', () => {
+        shutdownChecks = {};
+        try { localStorage.setItem(STORAGE_KEYS.SHUTDOWN_CHECKS, JSON.stringify(shutdownChecks)); } catch (e) {}
+        renderShutdownChecklist();
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
